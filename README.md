@@ -1,10 +1,13 @@
-# categiry_theory_proof_exercises
+## Files
+
+- [PDF版](category_theory_exercises.pdf)
+- [LaTeX source](category_theory_exercises.tex)
 A collection of exercises on category theory, universal properties, and duality.
 
 # 圏論による証明演習
 ## 可換図式・普遍性・双対性とその応用
 
-AUthor ふらすか(@flasca_495)
+**Author:** ふらすか (@flasca495)
 
 
 本書は, 圏論の基本概念とその応用について,
