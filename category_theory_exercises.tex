@@ -1,0 +1,806 @@
+
+\documentclass[11pt,a4paper,openany]{ltjsbook}
+\usepackage{amsmath,amssymb,amsthm,mathtools,tikz-cd,enumitem,geometry,hyperref,bookmark}
+\geometry{top=25mm,bottom=25mm,left=25mm,right=25mm}
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.8em,labelwidth=2.2em,labelsep=0.6em,align=left,itemsep=0.25\baselineskip,topsep=0.35\baselineskip,parsep=0pt}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black}
+\newtheorem{definition}{定義}[chapter]
+\newcounter{problem}[chapter]
+\renewcommand{\theproblem}{\thechapter.\arabic{problem}}
+\newenvironment{problem}[1][標準]{\refstepcounter{problem}\par\medskip\noindent\textbf{問題\theproblem（#1）}\quad\rmfamily}{\par\medskip}
+\newcommand{\Set}{\mathbf{Set}}\newcommand{\Grp}{\mathbf{Grp}}
+\newcommand{\Ab}{\mathbf{Ab}}\newcommand{\Ring}{\mathbf{Ring}}
+\newcommand{\Vect}{\mathbf{Vect}_k}\newcommand{\Top}{\mathbf{Top}}\newcommand{\Haus}{\mathbf{Haus}}
+\newcommand{\op}{\mathrm{op}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\id}{\mathrm{id}}\newcommand{\mono}{\hookrightarrow}\newcommand{\Spec}{\operatorname{Spec}}
+\title{圏論による証明演習\\[4pt]\large 可換図式・普遍性・双対性とその応用}
+\author{ふらすか}\date{2026年12月}
+\begin{document}
+\frontmatter
+\maketitle
+\chapter*{まえがき}
+本書は,圏論の基本概念を既に学んだ読者を対象とする発展的な証明演習問題集である.中心となるテーマは,可換図式を用いた証明,普遍性による対象や射の特徴づけ,双対性による命題と証明の変換である.後半では関手,自然変換,米田の補題,随伴へと進み,これらの方法が集合・群・環・ベクトル空間・位相空間などでどのように働くかを扱う.
+問題は抽象的な圏論と具体的な数学的対象の双方を含む.証明では,使用した定義・普遍性・可換性を明示すること.「図式から明らか」とするだけでなく,対応する射の等式を書くことを推奨する.本書は問題編であり,解答・解説は含まない.
+\chapter*{記法と前提}
+\begin{itemize}
+\item 射の合成は $g\circ f$ の順に書く.$\mathcal C^{\op}$ は双対圏を表す.
+\item $\Hom_{\mathcal C}(A,B)$ は $A$ から $B$ への射全体を表す.
+\item $\Set,\Grp,\Ab,\Ring,\Vect,\Top$ は集合,群,アーベル群,単位元を保つ環,$k$-ベクトル空間,位相空間の圏を表す.
+\item 特に断らない限り,環準同型は単位元を保つものとする.
+\end{itemize}
+\tableofcontents
+\mainmatter
+
+\part{可換図式と圏論的証明}
+\chapter{可換図式と射の等式}
+\section{射の合成と可換図式}
+\begin{definition}[可換図式]
+圏 $\mathcal C$ の図式が可換であるとは,同じ始点と終点を結ぶ任意の二つの有向経路に沿った射の合成が一致することをいう.
+\end{definition}
+\begin{problem}[基本]
+\[
+\begin{tikzcd}[column sep=large]
+A\arrow[r,"f"]\arrow[d,"u"']&B\arrow[r,"g"]\arrow[d,"v"']&C\arrow[d,"w"]\\
+A'\arrow[r,"f'"']&B'\arrow[r,"g'"']&C'
+\end{tikzcd}
+\]
+左側と右側の正方形が可換であるとする.\begin{enumerate}\item それぞれの可換性を射の等式で表せ.
+\item 外側の長方形も可換であることを示せ.
+\item 結合律をどこに用いたか明示せよ.\end{enumerate}\end{problem}
+\begin{problem}[標準]
+\[
+\begin{tikzcd} A\arrow[r,"f"]\arrow[d,"g"']&B\arrow[d,"h"]\\ C\arrow[r,"k"']&D \end{tikzcd}
+\]
+が可換で,$h$ がモノ射とする.\begin{enumerate}\item $h f=k g$ を書き下せ.
+\item $f':A\to B$ も $h f'=k g$ を満たすなら $f=f'$ を示せ.
+\item $h$ のモノ性を外すと結論が成立しない例を $\Set$ で与えよ.\end{enumerate}\end{problem}
+\begin{problem}[標準]
+$A\xrightarrow{f}B\xrightarrow{g}C$ について,\begin{enumerate}\item $f,g$ がモノ射なら $gf$ もモノ射,
+\item $gf$ がモノ射なら $f$ もモノ射,
+\item $gf$ がモノ射でも $g$ はモノ射とは限らないことを示せ.さらに各主張の双対を述べて証明せよ.\end{enumerate}\end{problem}
+\section{モノ射・エピ射・同型射}
+\begin{problem}[標準]
+同型射はモノ射かつエピ射であることを示せ.逆射を明示的に用いて左消去・右消去の両方を証明せよ.
+\end{problem}
+\begin{problem}[標準〜発展]
+$f:A\to B$, $g:B\to A$ が $gf=1_A$ を満たすとする.\begin{enumerate}\item $f$ はモノ射,$g$ はエピ射であることを示せ.
+\item $f$ がエピ射なら $f$ は同型射であることを示せ.
+\item $g$ がモノ射なら $f$ は同型射であることを示せ.
+\item 分裂モノ射・分裂エピ射の関係を整理せよ.\end{enumerate}\end{problem}
+\begin{problem}[発展]
+次の圏でモノ射・エピ射を通常の数学的性質で特徴づけよ.\begin{enumerate}\item $\Set$,
+\item $\Grp$,
+\item $\Ab$,
+\item $\Vect$.特に $\Grp$ のエピ射については全射性を導く証明を与えよ.\end{enumerate}\end{problem}
+\begin{problem}[発展]
+$\Top$ において,連続写像 $f:X\to Y$ がモノ射であることと単射であることが同値であると示せ.さらに,$f$ がエピ射であることと全射であることが同値であると証明せよ.非全射の場合には,二点集合に密着位相を入れた空間への二つの連続写像を構成して,エピ射でないことを示せ.
+\end{problem}
+\begin{problem}[発展]
+$\Top$ において,包含写像 $i:\mathbb Q\hookrightarrow\mathbb R$ がモノ射であるがエピ射ではないことを示せ.さらに,ハウスドルフ空間の圏 $\mathbf{Haus}$ では,同じ包含写像がエピ射となることを示せ.後者では,ハウスドルフ性が等化集合の閉性にどのように用いられるかを説明せよ.
+\end{problem}
+\begin{problem}[発展]
+$D=\{0,1\}$ に離散位相を,$I=\{0,1\}$ に密着位相を入れ,恒等写像の集合写像により定まる連続写像 $q:D\to I$ を考える.\begin{enumerate}\item $q$ が全単射であることからモノ射かつエピ射であることを示せ.
+\item $q$ が同型射でないことを示せ.
+\item $\Top$ が balanced category でないことを説明せよ.
+\item $\Set$ が balanced category であることを示せ.\end{enumerate}\end{problem}
+\section{図式追跡と一意性}
+\begin{problem}[標準]
+\[
+\begin{tikzcd}
+A\arrow[r,"f"]\arrow[d,"a"']&B\arrow[r,"g"]\arrow[d,"b"']&C\arrow[d,"c"]\\
+A'\arrow[r,"f'"']&B'\arrow[r,"g'"']&C'
+\end{tikzcd}
+\]
+の二つの正方形が可換とする.\begin{enumerate}\item 外側の長方形の可換性を示せ.
+\item $b$ が同型なら $f=b^{-1}f'a$ および $g'=cgb^{-1}$ が成立するか,射の型を確認して正しい等式を導け.
+\item $b$ がモノ射またはエピ射の場合に得られる消去関係を述べよ.\end{enumerate}\end{problem}
+\begin{problem}[標準〜発展]
+$\Set$ で単射はモノ射,全射はエピ射であることを定義から証明せよ.次に $\Vect$ でも証明し,元を持ち上げる議論がどこで使われるか説明せよ.
+\end{problem}
+\begin{problem}[発展]
+「モノ射ならば集合として単射」「エピ射ならば集合として全射」という表現が一般の圏ではそのまま意味を持たない理由を説明せよ.モノ射かつエピ射なら同型射である圏を balanced category と定義し,$\Set,\Top,\Grp$ がこの性質を持つか調べよ.
+\end{problem}
+\begin{problem}[発展]
+同型射の合成は同型射であることを,\begin{enumerate}\item 逆射を構成する方法,
+\item 可換図式を用いる方法,の二通りで証明せよ.また $gf$ が同型でも $f,g$ がともに同型とは限らない例を与えよ.\end{enumerate}\end{problem}
+
+\chapter{図式追跡と普遍的な射の一意性}
+\begin{problem}[標準]
+$m:A\to B$ がモノ射であり,$u,v:X\to A$ が $m\circ u=m\circ v$ を満たすとする.\begin{enumerate}\item モノ射の定義に戻って $u=v$ を示せ.
+\item この議論を,$X,A,B$ と三つの射からなる可換図式として表せ.
+\item ここで $m$ のモノ性が使われる箇所を明示せよ.\end{enumerate}\end{problem}
+\begin{problem}[標準]
+$e:A\to B$ がエピ射であり,$r,s:B\to X$ が $r\circ e=s\circ e$ を満たすとする.\begin{enumerate}\item エピ射の定義に戻って $r=s$ を示せ.
+\item 直前の問題の双対として,この証明を説明せよ.\end{enumerate}\end{problem}
+\begin{problem}[発展]
+$m:A\to B$ をモノ射,$e:B\to C$ をエピ射とし,$x,y:X\to A$ が $e\circ m\circ x=e\circ m\circ y$ を満たすとする.(1) $A=\{0,1\}$,$B=\{0,1,2\}$,$C=\{a,b\}$ とし,$m:A\hookrightarrow B$ を包含写像,$e:B\to C$ を $e(0)=e(1)=a$, $e(2)=b$ で定める.このとき条件を満たす相異なる $x,y:X\to A$（適切な $X$ を選ぶ）を構成せよ.(2) $e\circ m$ がモノ射である場合には $x=y$ が従うことを示せ.(3) $e$ もモノ射である場合に $e\circ m$ がモノ射となることを示し,消去法則の適用順序を説明せよ.
+\end{problem}
+\begin{problem}[発展]
+群準同型 $f:G\to H$ の核を包含 $i:\ker f\mono G$ とともに考える.任意の群準同型 $u:K\to G$ で $f\circ u$ が自明準同型なら,ただ一つの群準同型 $\bar u:K\to\ker f$ が存在して $i\circ\bar u=u$ となることを示せ.さらに,この性質が核の普遍性を表していることを説明せよ.
+\end{problem}
+\begin{problem}[発展]
+ベクトル空間の線形写像 $T:V\to W$ に対し,核の包含 $i:\ker T\to V$,商写像 $q:V\to V/\ker T$,像の包含 $j:\operatorname{im}T\to W$ を考える.\begin{enumerate}\item $T$ が単射であることと $\ker T=0$ が同値であることを示せ.
+\item $T$ が全射であることと $\operatorname{coker}T=0$ が同値であることを示せ.
+\item $T$ を通じて一意に定まる線形写像 $\widetilde T:V/\ker T\to\operatorname{im}T$ を構成し,これが同型であることを示せ.
+\item $T=j\circ\widetilde T\circ q$ を示し,以上の関係を可換図式にまとめよ.\end{enumerate}\end{problem}
+
+\part{普遍性と極限・余極限}
+\chapter{積と余積}
+\begin{problem}[基本]
+圏 $\mathcal C$ における対象 $A,B$ の積とは何か.積対象 $P$ と射影 $\pi_A:P\to A$, $\pi_B:P\to B$ の普遍性を,任意の対象 $X$ および射 $f:X\to A$, $g:X\to B$ に対する誘導射 $\langle f,g\rangle:X\to P$ の存在と一意性によって述べよ.対応する可換図式と射の等式も書け.
+\end{problem}
+\begin{problem}[標準]
+同じ対象 $A,B$ の二つの積 $(P,\pi_A,\pi_B)$, $(Q,\rho_A,\rho_B)$ が与えられているとする.普遍性から射 $u:P\to Q$, $v:Q\to P$ を構成し,$v\circ u=1_P$, $u\circ v=1_Q$ を示せ.さらに,この同型が射影と可換するという意味で一意であることを示せ.
+\end{problem}
+\begin{problem}[標準]
+$\Set$ における直積が圏論的な積であることを示せ.元による構成と普遍性による特徴づけの対応を明示せよ.
+\end{problem}
+\begin{problem}[標準]
+$\Grp$ および $\Vect$ において,集合としての直積に成分ごとの演算（またはスカラー倍）を入れた対象が圏論的な積であることを証明せよ.任意の対象 $X$ からの二つの射 $f:X\to A$, $g:X\to B$ に対し,誘導射 $x\mapsto(f(x),g(x))$ がそれぞれ群準同型または線形写像となること,および一意性を確認せよ.
+\end{problem}
+\begin{problem}[発展]
+積 $A\times B$ と射 $f:X\to A\times B$ が与えられている.$f_A=\pi_A\circ f$, $f_B=\pi_B\circ f$ とおく.$f$ が同型であるための必要十分条件は,射 $h:A\times B\to X$ であって
+\[
+f_A\circ h=\pi_A,\qquad f_B\circ h=\pi_B,\qquad h\circ f=1_X
+\]
+を満たすものが存在することであると示せ.特に,最初の二つの等式から $f\circ h=1_{A\times B}$ が従う理由を積の普遍性を用いて説明せよ.
+\end{problem}
+\begin{problem}[標準]
+余積 $A\amalg B$ の普遍性を定義し,$\Set$ における非交和が余積であることを証明せよ.
+\end{problem}
+\begin{problem}[標準]
+$\Ab$ における直和 $A\oplus B$ が余積であることを示せ.また有限積と有限余積が自然な同型で結ばれることを説明せ.
+\end{problem}
+\begin{problem}[発展]
+群 $A,B$ の自由積 $A*B$ が $\Grp$ における余積であることを示せ.すなわち,任意の群 $G$ と準同型 $f:A\to G$, $g:B\to G$ に対して,$f,g$ を制限としてもつただ一つの準同型 $\varphi:A*B\to G$ が存在することを証明せよ.さらに,自由積と直積の普遍性の違いを説明し,$C_2*C_2$ と $C_2\times C_2$ が同型でないことを示せ.
+\end{problem}
+\begin{problem}[発展]
+積と余積の普遍性を互いに双対化せよ.双対圏における積の記述が元の圏の余積になることを,対象・射・等式を対応させて示せ.
+\end{problem}
+
+\chapter{等化子と余等化子}
+\begin{problem}[標準]
+平行射 $f,g:A\rightrightarrows B$ の等化子を,射 $e:E\to A$ とその普遍性によって定義せよ.さらに $\Set$ において
+\[
+E=\{a\in A\mid f(a)=g(a)\}
+\]
+と包含写像 $e:E\hookrightarrow A$ が等化子を与えることを証明せよ.
+\end{problem}
+\begin{problem}[標準]
+等化子 $e:E\to A$ はモノ射であることを示せ.また,同じ平行射 $f,g:A\rightrightarrows B$ の二つの等化子 $e:E\to A$, $e':E'\to A$ に対して,$e'\circ u=e$ を満たすただ一つの同型射 $u:E\to E'$ が存在することを証明せよ.
+\end{problem}
+\begin{problem}[発展]
+平行射 $f,g:A\rightrightarrows B$ の余等化子を,射 $q:B\to Q$ とその普遍性によって定義せよ.さらに $\Set$ において,$B$ 上の同値関係 $\sim$ を
+\[
+ f(a)\sim g(a)\qquad(a\in A)
+\]
+を満たす最小の同値関係として定める.このとき商集合 $B/{\sim}$ と商写像 $q:B\to B/{\sim}$ が余等化子を与えることを証明せよ.
+\end{problem}
+\begin{problem}[発展]
+等化子の定義を双対化して余等化子の定義を導け.また,等化子がモノ射であるという命題を双対化し,余等化子がエピ射であることを証明せよ.証明では,それぞれの普遍性から得られる射の等式を明示せよ.
+\end{problem}
+\begin{problem}[標準]
+群準同型 $f,g:G\to H$ の等化子が
+\[
+E=\{x\in G\mid f(x)=g(x)\}\subseteq G
+\]
+という部分群と包含準同型で与えられることを示せ.
+\end{problem}
+\begin{problem}[発展]
+アーベル群の圏 $\Ab$ において,平行射 $f,g:G\rightrightarrows H$ の余等化子が $f-g:G\to H$ の余核
+\[
+H/\operatorname{im}(f-g)
+\]
+で与えられることを証明せよ.ここで,任意の $h:H\to K$ について $h\circ f=h\circ g$ と $h$ が $f-g$ の余核を経由することが同値である点を用いよ.
+\end{problem}
+
+\chapter{引き戻しと押し出し}
+\begin{problem}[標準]
+$f:A\to C$, $g:B\to C$ を同じ対象 $C$ への射とする.引き戻し（pullback）の定義を普遍性によって述べ,引き戻し図式を描け.また,その普遍性を射の等式で記述せよ.
+\end{problem}
+\begin{problem}[標準]
+$\Set$ において,$f:A\to C$, $g:B\to C$ の引き戻しが
+\[
+A\times_C B=\{(a,b)\in A\times B\mid f(a)=g(b)\}
+\]
+で与えられることを示せ.二つの射影を定め,この集合が引き戻しの普遍性を満たすことを証明せよ.
+\end{problem}
+\begin{problem}[発展]
+圏 $\mathcal C$ において,次の引き戻し図式が存在するとする.
+\[
+\begin{tikzcd}
+A\times_C B \arrow[r,"q"] \arrow[d,"p"'] & B \arrow[d,"g"]\\
+A \arrow[r,"f"'] & C
+\end{tikzcd}
+\]
+射影 $p:A\times_C B\to A$ がモノ射となるための必要十分条件を,任意の対象 $X$ と射 $a:X\to A$, $b_1,b_2:X\to B$ を用いて記述せよ.さらに,$\Set$ においてこの条件を $f(A)$ と $g$ のファイバーを用いて言い換えよ.
+\end{problem}
+\begin{problem}[発展]
+引き戻しはモノ射を保つことを示せ.すなわち,上の引き戻し図式において,$g$ がモノ射ならば $p$ もモノ射であることを証明せよ.双対的に,押し出しはエピ射を保つことを示せ.
+\end{problem}
+\begin{problem}[発展]
+$u:A\to B$, $v:A\to C$ を同じ対象 $A$ からの射とする.押し出し（pushout）を普遍性によって定義せよ.さらに $\Set$ において,押し出しが非交和 $B\amalg C$ を,各 $a\in A$ について $u(a)\in B$ と $v(a)\in C$ を同一視する同値関係で割った集合として構成されることを示せ.
+\end{problem}
+\begin{problem}[発展]
+引き戻しと押し出しが双対圏 $\mathcal C^{\op}$ において互いに移り合うことを,普遍性の定義から説明せよ.また,エピ射の引き戻しが一般の圏で必ずしもエピ射になるとは限らないことを示す反例を挙げよ.反例を挙げる際には,引き戻し図式と引き戻された射がエピ射でないことを明示せよ.
+\end{problem}
+
+\chapter{極限と余極限}
+\begin{problem}[標準]
+小さい圏 $J$ と図式 $D:J\to\mathcal C$ に対し,$D$ の錐を定義せよ.さらに,極限錐が任意の錐から一意に射を受け取るという普遍性を,対象と射の型を明示して述べよ.
+\end{problem}
+\begin{problem}[標準]
+離散圏 $J$ を添字圏とする図式 $D:J\to\mathcal C$ を考える.このとき,$D$ の極限が対象族 $\{D(j)\}_{j\in J}$ の積であり,余極限がその余積であることを,それぞれの普遍性を用いて証明せよ.
+\end{problem}
+\begin{problem}[標準]
+空図式の極限が終対象であり,空図式の余極限が始対象であることを,錐および余錐の定義から示せ.したがって,空積・空余積の意味を説明せよ.
+\end{problem}
+\begin{problem}[発展]
+$J$ を対象と射が有限個の有限圏とする.圏 $\mathcal C$ に有限積（空積を含む）と等化子が存在すると仮定する.任意の図式 $D:J\to\mathcal C$ の極限を,次の手順で構成せよ.
+\begin{enumerate}
+\item $P_0=\displaystyle\prod_{j\in\operatorname{Ob}(J)}D(j)$ および $P_1=\displaystyle\prod_{\alpha:j\to k\in\operatorname{Mor}(J)}D(k)$ を定めよ.
+\item 各射 $\alpha:j\to k$ に対応する成分がそれぞれ $D(\alpha)\circ\pi_j$ および $\pi_k$ となる二つの射 $s,t:P_0\rightrightarrows P_1$ を構成せよ.
+\item $s,t$ の等化子が $D$ の極限を与えることを,任意の錐の一意な因子分解まで含めて証明せよ.
+\end{enumerate}
+有限積と等化子の存在から有限極限の存在が従うことを結論せよ.
+\end{problem}
+\begin{problem}[発展]
+前問の双対を用いて,有限余積（空余積を含む）と余等化子が存在する圏では,有限圏を添字圏とする任意の図式の余極限が存在することを証明せよ.特に,余積と余等化子による構成が前問の構成とどのように対応するかを説明せよ.
+\end{problem}
+\begin{problem}[発展]
+関手 $F:\mathcal C\to\mathcal D$ が極限を保存するとはどういうことかを,極限錐から誘導される標準射を用いて定義せよ.さらに,任意の対象 $A\in\mathcal C$ に対する表現可能関手 $\Hom_{\mathcal C}(A,-):\mathcal C\to\Set$ が,存在するすべての極限を保存することを証明せよ.
+\end{problem}
+
+\chapter{普遍性による構成と一意性}
+\begin{problem}[標準]
+同じ図式に対する二つの極限錐 $(L,(\lambda_j)_{j\in J})$ と $(L',(\lambda'_j)_{j\in J})$ を考える.
+\begin{enumerate}
+\item 極限の普遍性を用いて,$u:L\to L'$ および $v:L'\to L$ を一意に構成せよ.
+\item $v\circ u=\id_L$ および $u\circ v=\id_{L'}$ を示せ.
+\item $u$ が錐の構造射と両立すること,すなわち $\lambda'_j\circ u=\lambda_j$ がすべての $j$ について成り立つことを示せ.
+\item この議論を積・等化子・引き戻しに適用し,それぞれの一意同型がどの構造射を保つか述べよ.
+\end{enumerate}
+\end{problem}
+\begin{problem}[発展]
+対象 $A,B\in\mathcal C$ と射 $\pi_A:P\to A$, $\pi_B:P\to B$ を考える.次の条件が同値であることを証明せよ.
+\begin{enumerate}
+\item $(P,\pi_A,\pi_B)$ は $A,B$ の積である.
+\item 任意の対象 $X$ に対して,写像
+\[
+\Phi_X:\Hom_{\mathcal C}(X,P)\longrightarrow
+\Hom_{\mathcal C}(X,A)\times\Hom_{\mathcal C}(X,B),\qquad
+h\longmapsto(\pi_A\circ h,\pi_B\circ h)
+\]
+が全単射であり,この全単射が $X$ に関して自然である.
+\end{enumerate}
+自然性の可換図式も書き下せ.また,逆向きに全単射族から積の普遍性を取り出す際,全射性と単射性がそれぞれ何を保証するか説明せよ.
+\end{problem}
+\begin{problem}[発展]
+$P,Q$ を圏 $\mathcal C$ の対象とする.反変表現可能関手 $h_P=\Hom_{\mathcal C}(-,P)$ および $h_Q=\Hom_{\mathcal C}(-,Q)$ の間に自然同型 $\eta:h_P\Rightarrow h_Q$ が存在するとき,$P\cong Q$ を証明せよ.
+\begin{enumerate}
+\item $\eta_P(\id_P):P\to Q$ と $\eta_Q^{-1}(\id_Q):Q\to P$ を定めよ.
+\item 自然性を用いて,これらが互いに逆射であることを示せ.
+\item この結果が米田の埋め込み $\mathcal C\to[\mathcal C^{\op},\Set]$ の充満忠実性の特別な場合であることを説明せよ.
+\end{enumerate}
+\end{problem}
+\begin{problem}[発展]
+次の三つの構成から二つ以上を選び,それぞれについて普遍性が具体的な構成方法に依存しないことを示せ.
+\begin{enumerate}
+\item 自由群：生成元の語による構成と,その普遍性による特徴づけ.
+\item 積：集合としての直積と,圏論的な積の普遍性.
+\item 商集合：同値類による構成と,同値関係を coequalize する射としての特徴づけ.
+\end{enumerate}
+選んだ各例について,二つの構成の間の標準的な射を定め,それが構造を保つ一意同型となることを証明せよ.
+\end{problem}
+
+\chapter{自由対象と忘却関手}
+\begin{problem}[標準]
+集合 $X$ に対し,$X$ を生成元の集合とする自由群 $F_{\Grp}(X)$ を考える.任意の群 $G$ と写像 $u:X\to U_{\Grp}(G)$ に対して,$\varphi\circ\iota_X=u$ を満たす群準同型 $\varphi:F_{\Grp}(X)\to G$ がただ一つ存在することを示せ.ここで $\iota_X:X\to U_{\Grp}(F_{\Grp}(X))$ は生成元を対応させる写像である.さらに,この普遍性が $F_{\Grp}(X)$ の同型を除く一意性を与えることを示せ.
+\end{problem}
+\begin{problem}[標準]
+体 $k$ を固定し,$\Vect$ とする.集合 $X$ に対し,自由ベクトル空間 $F_{\Vect}(X)=k^{(X)}$ を,$X$ で添字付けられた有限台の族全体として定義する.
+\begin{enumerate}
+\item $F_{\Vect}(X)$ の標準基底 $\{e_x\}_{x\in X}$ を定めよ.
+\item 任意の $k$-ベクトル空間 $V$ と写像 $u:X\to U_{\Vect}(V)$ に対して,$\varphi(e_x)=u(x)$ によって一意な線形写像 $\varphi:F_{\Vect}(X)\to V$ が定まることを示せ.
+\item この対応が全単射 $\Hom_{\Vect}(F_{\Vect}(X),V)\cong\Hom_{\Set}(X,U_{\Vect}(V))$ を与えることを示せ.
+\end{enumerate}
+\end{problem}
+\begin{problem}[発展]
+自由群の構成を関手 $F_{\Grp}:\Set\to\Grp$ として定め,忘却関手 $U_{\Grp}:\Grp\to\Set$ との間に随伴 $F_{\Grp}\dashv U_{\Grp}$ があることを示せ.
+\begin{enumerate}
+\item 写像 $a:X\to Y$ に対して,生成元 $x$ を $a(x)$ に送る群準同型 $F_{\Grp}(a):F_{\Grp}(X)\to F_{\Grp}(Y)$ を定め,$F_{\Grp}$ が関手であることを示せ.
+\item 普遍性から得られる全単射 $\Hom_{\Grp}(F_{\Grp}(X),G)\cong\Hom_{\Set}(X,U_{\Grp}(G))$ が $X$ と $G$ の両方について自然であることを示せ.
+\item この全単射から単位 $\eta:1_{\Set}\Rightarrow U_{\Grp}F_{\Grp}$ と余単位 $\varepsilon:F_{\Grp}U_{\Grp}\Rightarrow1_{\Grp}$ を構成せよ.
+\end{enumerate}
+\end{problem}
+\begin{problem}[発展]
+集合から群・モノイド・$k$-ベクトル空間への自由対象を比較せよ.それぞれの忘却関手を明示し,自由対象の普遍性を自然な全単射で表せ.また,各自由対象の構成において,生成元から任意の対象への写像がどのように一意な準同型へ延長されるかを説明せよ.
+\end{problem}
+
+\part{双対性}
+\chapter{双対圏と命題の双対化}
+\begin{problem}[基本]
+圏 $\mathcal C$ に対して,双対圏 $\mathcal C^{\op}$ の対象・射・恒等射・合成を定義せよ.特に,$f:A\to B$ と $g:B\to C$ に対して,$\mathcal C^{\op}$ における合成 $f^{\op}$ と $g^{\op}$ の順序を明示し,結合律および単位律を用いて $\mathcal C^{\op}$ が圏となることを証明せよ.
+\end{problem}
+\begin{problem}[標準]
+次の概念について,$\mathcal C$ における定義を書いたうえで,$\mathcal C^{\op}$ における双対概念を導け.
+\begin{enumerate}
+\item 始対象と終対象,
+\item モノ射とエピ射,
+\item 積と余積,
+\item 等化子と余等化子,
+\item 極限と余極限.
+\end{enumerate}
+各項目について,対象・射の型,量化される対象および射,可換条件がどのように反転するかを明示せよ.特に,極限・余極限については錐・余錐の定義も用いて説明せよ.
+\end{problem}
+\begin{problem}[発展]
+「同型射の合成は同型射である」という命題を $\mathcal C^{\op}$ で述べ,双対圏における証明を与えよ.さらに,この双対命題が元の命題と同じ内容を表すことを,射の向きと逆射の条件を明示して説明せよ.
+\end{problem}
+\begin{problem}[発展]
+次の各命題を形式的に双対化し,双対命題を記せ.
+\begin{enumerate}
+\item すべてのモノ射が同型射である.
+\item 任意の対象 $A,B$ に対して積 $A\times B$ が存在する.
+\item ある図式 $D:J\to\mathcal C$ が極限をもつ.
+\end{enumerate}
+そのうえで,双対化の操作だけから,元の圏 $\mathcal C$ で双対命題が成立すると結論できるかを論じよ.必要なら $\mathcal C$ と $\mathcal C^{\op}$ の関係について追加の仮定を述べよ.
+\end{problem}
+
+\chapter{モノ射・エピ射の双対性}
+\begin{problem}[標準]
+射 $m:A\to B$ について,次の二条件が同値であることを示せ.
+\begin{enumerate}
+\item $m$ は $\mathcal C$ のモノ射である.
+\item $m^{\op}:B\to A$ は $\mathcal C^{\op}$ のエピ射である.
+\end{enumerate}
+証明では,任意の対象 $X$ と射 $u,v:X\to A$ に関する左消去条件を,$\mathcal C^{\op}$ における右消去条件へ正確に翻訳せよ.
+\end{problem}
+\begin{problem}[標準]
+射 $A\xrightarrow{f}B\xrightarrow{g}C$ について,次を証明せよ.
+\begin{enumerate}
+\item $f,g$ がモノ射ならば $g\circ f$ もモノ射である.
+\item $g\circ f$ がモノ射ならば $f$ もモノ射である.
+\item $g\circ f$ がモノ射であっても,一般には $g$ がモノ射とは限らない.具体例を $\Set$ で与えよ.
+\end{enumerate}
+さらに,これら三つの主張を双対化してエピ射についての命題を導き,各証明を対応させよ.
+\end{problem}
+\begin{problem}[標準]
+$f:A\to B$ と $r:B\to A$ が $r\circ f=1_A$ を満たすとする.
+\begin{enumerate}
+\item $f$ が分裂モノ射,$r$ が分裂エピ射であることを示せ.
+\item $A$ が $B$ のレトラクトであることを説明せよ.
+\item この状況を $\mathcal C^{\op}$ に移し,分裂エピ射と分裂モノ射の対応を明示せよ.
+\item 分裂モノ射がモノ射であり,分裂エピ射がエピ射であることを証明せよ.
+\end{enumerate}
+\end{problem}
+\begin{problem}[発展]
+モノ射かつエピ射である射が必ずしも同型射とは限らないことを示す圏の例を一つ挙げよ.また,次の条件を満たす圏を balanced category と呼ぶことを用いて,$\Set$ と $\Top$ の違いを説明せよ.
+\begin{enumerate}
+\item 任意のモノ射かつエピ射は同型射である.
+\item $\mathcal C^{\op}$ が balanced category であることと,$\mathcal C$ が balanced category であることは同値である.
+\end{enumerate}
+\end{problem}
+
+\chapter{積・余積および極限・余極限の双対性}
+\begin{problem}[標準]
+対象 $A,B$ の積 $(P,\pi_A,\pi_B)$ の普遍性を,任意の対象 $X$ と射 $f:X\to A$, $g:X\to B$ を用いて書け.次に,すべての射の向きを反転して余積 $(C,\iota_A,\iota_B)$ の普遍性を導け.余積の普遍性では,任意の射 $f:A\to X$, $g:B\to X$ に対して一意な射 $u:C\to X$ が存在し,$u\circ\iota_A=f$, $u\circ\iota_B=g$ となることを明示せよ.さらに,積の一意性の証明を双対化して余積の一意性を証明せよ.
+\end{problem}
+\begin{problem}[標準]
+平行射 $f,g:A\rightrightarrows B$ の等化子を $e:E\to A$ とする.その普遍性を射の型と等式を用いて記述せよ.これを双対化して,余等化子 $q:B\to Q$ の普遍性を導け.さらに,等化子の構造射 $e$ がモノ射であることの証明を双対化し,余等化子の構造射 $q$ がエピ射であることを証明せよ.
+\end{problem}
+\begin{problem}[発展]
+次の引き戻し図式を考える.
+\[
+\begin{tikzcd}
+P \arrow[r,"q"] \arrow[d,"p"'] & B \arrow[d,"g"]\\
+A \arrow[r,"f"'] & C
+\end{tikzcd}
+\]
+(1) 引き戻しの普遍性を,任意の対象 $X$ と射 $a:X\to A$, $b:X\to B$ に対する一意な射 $u:X\to P$ を用いて記述せよ.\
+(2) この図式を双対圏 $\mathcal C^{\op}$ で読み替え,押し出しの図式と普遍性を明示せよ.\
+(3) 引き戻しの二つの射影がモノ射であるとは限らない一方,押し出しの二つの構造射がエピ射であるとも限らないことを,具体例または理由とともに説明せよ.
+\end{problem}
+\begin{problem}[発展]
+\(J\) を小圏,$D:J\to\mathcal C$ を図式とする.\
+(1) $D$ の錐を,頂点 $L$ と射 $\lambda_j:L\to D(j)$ の族および自然性条件によって定義せよ.\
+(2) $D$ の極限の普遍性を,任意の錐から極限錐への一意な射として記述せよ.\
+(3) 双対図式 $D^{\op}:J^{\op}\to\mathcal C^{\op}$ を定め,$D$ の錐が $D^{\op}$ の余錐に対応することを示せ.\
+(4) 以上から,$D$ が $\mathcal C$ で極限をもつことと,$D^{\op}$ が $\mathcal C^{\op}$ で余極限をもつことが同値であると証明せよ.
+\end{problem}
+\begin{problem}[発展]
+第II部で扱った積・等化子・引き戻し・極限の各構成について,対応する余積・余等化子・押し出し・余極限を双対化によって導け.各組について,(i) 対象と構造射の型,(ii) 普遍性に現れる任意の対象と射,(iii) 可換条件,(iv) 一意性の主張,の四点を対照表にまとめよ.最後に,双対化は存在を自動的に保証する操作ではなく,ある圏での極限の存在がその双対圏での余極限の存在に対応することを説明せよ.
+\end{problem}
+
+\chapter{双対性を用いた証明の設計}
+\begin{problem}[標準]
+圏 $\mathcal C$ に関する命題 $P(\mathcal C)$ が,すべての圏 $\mathcal C$ について成立すると仮定する.$P$ の各定義・仮定・結論に現れる射の向きを反転して得られる双対命題を $P^{\op}$ とする.
+\begin{enumerate}
+\item 任意の圏 $\mathcal C$ に対して $P(\mathcal C^{\op})$ を適用することで,$P^{\op}(\mathcal C)$ が成立することを説明せよ.
+\item この議論で,$P$ が「すべての圏」で成立するという仮定がどこで必要になるかを説明せよ.
+\item $P$ が特定の圏 $\mathcal C$ でのみ成立する場合,同じ議論から何が結論できるかを述べよ.
+\end{enumerate}
+\end{problem}
+\begin{problem}[標準]
+始対象の定義を,任意の対象から始対象への射の存在と一意性を用いて述べよ.その定義を双対化して終対象の定義を導け.さらに $\Set$ において,空集合が始対象,任意の一元集合が終対象であることを,それぞれの普遍性から証明せよ.
+\end{problem}
+\begin{problem}[発展]
+群の圏 $\Grp$ において,群 $G,H$ の直積 $G\times H$ と自由積 $G*H$ がそれぞれ積と余積を与えることを示せ.
+\begin{enumerate}
+\item 射影 $\pi_G:G\times H\to G$, $\pi_H:G\times H\to H$ を用いて積の普遍性を記述せよ.
+\item 標準埋め込み $\iota_G:G\to G*H$, $\iota_H:H\to G*H$ を用いて余積の普遍性を記述せよ.
+\item 二つの普遍性に現れる射の向きと一意性の条件を比較し,自由積が直積の単なる別表現ではないことを説明せよ.
+\end{enumerate}
+\end{problem}
+\begin{problem}[発展]
+第I部・第II部から,双対化できる命題を三つ選べ.それぞれについて,次の手順で双対化を行え.
+\begin{enumerate}
+\item 元の命題に現れる対象・射・可換条件をすべて書き出す.
+\item 射の向きを反転し,始点と終点および合成順序を整えて双対命題を記述する.
+\item 元の証明の各行を双対化し,証明が成立することを確認する.
+\end{enumerate}
+少なくとも一つについて,元の命題と双対命題の両方の証明を完全に記述せよ.
+\end{problem}
+\begin{problem}[発展]
+「任意のモノ射は同型射である」という命題を考える.
+\begin{enumerate}
+\item この命題の双対命題を導け.
+\item ある圏 $\mathcal C$ で元の命題が成立することから,同じ圏 $\mathcal C$ で双対命題が成立すると結論してよいか検討せよ.
+\item $\mathcal C^{\op}$ における命題と $\mathcal C$ における命題を区別し,balanced category の定義と関連づけて説明せよ.
+\end{enumerate}
+\end{problem}
+
+\part{関手と普遍性の応用}
+\chapter{関手と自然変換}
+\begin{problem}[基本]
+共変関手・反変関手の定義を述べよ.恒等射と合成を保つ条件を,射の型を明記して書け.
+\end{problem}
+\begin{problem}[標準]
+忘却関手 $U:\Grp\to\Set$ が関手であることを示せ.また群の同型射が集合の同型射に写ることを示せ.
+\end{problem}
+\begin{problem}[標準]
+自然変換 $\eta:F\Rightarrow G$ の定義を述べ,自然性条件を可換図式で表せ.
+\end{problem}
+\begin{problem}[発展]
+単位元を持つ環 $R$ に対し,左 $R$-加群の圏 $R\text{-}\mathrm{Mod}$ の恒等関手
+$1_{R\text{-}\mathrm{Mod}}$ からそれ自身への自然変換を考える.
+\begin{enumerate}
+\item 各 $z\in Z(R)$ に対して,各左 $R$-加群 $M$ 上の写像
+$\eta^z_M:M\to M$, $m\mapsto zm$ が自然変換を定めることを示せ.
+\item 逆に,任意の自然変換 $\eta:1_{R\text{-}\mathrm{Mod}}\Rightarrow1_{R\text{-}\mathrm{Mod}}$
+がある $z\in Z(R)$ による上の形で表されることを示せ.
+\item 以上から,自然変換の合成を積とする環として
+$\operatorname{Nat}(1_{R\text{-}\mathrm{Mod}},1_{R\text{-}\mathrm{Mod}})\cong Z(R)$
+が成り立つことを示せ.
+\end{enumerate}
+\end{problem}
+\begin{problem}[発展]
+自然変換の各成分が同型射であることと自然変換が自然同型であることの同値性を証明せよ.
+\end{problem}
+\begin{problem}[発展]
+反変関手 $\Hom(-,A):\mathcal C^{\op}\to\Set$ が関手であることを示し,射への作用と合成の順序を明示せよ.
+\end{problem}
+
+\chapter{表現可能関手と米田の補題}
+\begin{problem}[標準]
+圏 $\mathcal C$ と対象 $A\in\mathcal C$ に対し,共変表現可能関手
+$h^A=\Hom_{\mathcal C}(A,-):\mathcal C\to\Set$ および反変表現可能関手
+$h_A=\Hom_{\mathcal C}(-,A):\mathcal C^{\op}\to\Set$ を定義せよ.
+それぞれについて,射 $f:X\to Y$ が関手によってどの写像に送られるかを明示し,恒等射と合成を保存することを確かめよ.
+\end{problem}
+\begin{problem}[発展]
+米田の補題の反変版を証明せよ.すなわち,任意の反変関手
+$F:\mathcal C^{\op}\to\Set$ に対して,次の全単射を構成せよ.
+\[
+\operatorname{Nat}(h_A,F)\cong F(A).
+\]
+\begin{enumerate}
+\item 自然変換 $\alpha:h_A\Rightarrow F$ に対して,対応する元を
+$\alpha_A(1_A)\in F(A)$ と定めよ.
+\item $x\in F(A)$ に対して,各対象 $X$ と射 $f:X\to A$ について
+$\alpha^x_X(f)=F(f)(x)$ と定め,これが自然変換 $h_A\Rightarrow F$ を与えることを示せ.
+\item 二つの構成が互いに逆であることを証明せよ.
+\end{enumerate}
+特に,自然性の確認で反変性に由来する射の向きに注意せよ.
+\end{problem}
+\begin{problem}[発展]
+米田埋め込み $Y:\mathcal C\to[\mathcal C^{\op},\Set]$ を
+$Y(A)=h_A$ および,射 $u:A\to B$ に対して
+$Y(u):h_A\Rightarrow h_B$ を後合成 $f\mapsto u\circ f$ で定める.
+\begin{enumerate}
+\item $Y$ が関手であることを示せ.
+\item 任意の対象 $A,B$ に対して,写像
+\[
+\Hom_{\mathcal C}(A,B)\longrightarrow
+\operatorname{Nat}(h_A,h_B),\qquad
+u\longmapsto Y(u)
+\]
+が全単射であることを米田の補題から示せ.
+\item したがって $Y$ が充満忠実であることを結論せよ.
+\end{enumerate}
+\end{problem}
+\begin{problem}[発展]
+対象 $A,B\in\mathcal C$ の積 $(P,\pi_A,\pi_B)$ が存在すると仮定する.
+自然な全単射
+\[
+\Hom_{\mathcal C}(X,P)\cong
+\Hom_{\mathcal C}(X,A)\times\Hom_{\mathcal C}(X,B)
+\]
+を構成し,これが $X$ に関して自然であることを示せ.
+さらに,右辺の関手 $X\mapsto\Hom(X,A)\times\Hom(X,B)$ が $P$ によって表現されることを説明せよ.
+\end{problem}
+\begin{problem}[発展]
+反変関手 $F:\mathcal C^{\op}\to\Set$ が対象 $A$ によって表現可能であるとは,$F\cong h_A$ となる自然同型が存在することをいう.
+\begin{enumerate}
+\item $F$ が $A$ と $B$ の両方によって表現されるならば,$A\cong B$ であることを示せ.
+\item 表現対象の一意性が「一意」ではなく「同型を除いて一意」である理由を説明せよ.
+\item 米田の補題が,対象をその対象への射の集合の族によって特徴づける原理をどのように与えるか述べよ.
+\end{enumerate}
+\end{problem}
+
+\chapter{随伴関手と普遍性}
+\begin{problem}[標準]
+関手 $F:\mathcal C\to\mathcal D$ と $G:\mathcal D\to\mathcal C$ に対し,
+$F$ が $G$ の左随伴であることを,対象 $X\in\mathcal C$,
+$Y\in\mathcal D$ に関する全単射
+\[
+\Phi_{X,Y}:\Hom_{\mathcal D}(F(X),Y)
+\xrightarrow{\sim}\Hom_{\mathcal C}(X,G(Y))
+\]
+が $X,Y$ の双方について自然であることとして定義せよ.
+自然性を,任意の射 $a:X'\to X$ と $b:Y\to Y'$ に対する等式で明示せよ.
+また,このとき $F\dashv G$ と書くことを説明せよ.
+\end{problem}
+\begin{problem}[発展]
+前問の自然な全単射 $\Phi$ から,単位 $\eta:1_{\mathcal C}\Rightarrow GF$
+および余単位 $\varepsilon:FG\Rightarrow1_{\mathcal D}$ を構成せよ.
+具体的には,各対象 $X\in\mathcal C$ と $Y\in\mathcal D$ に対して
+\[
+\eta_X=\Phi_{X,F(X)}(1_{F(X)}),\qquad
+\varepsilon_Y=\Phi^{-1}_{G(Y),Y}(1_{G(Y)})
+\]
+と定める.これらがそれぞれ自然変換となることを証明し,各成分の始域と終域を明記せよ.
+\end{problem}
+\begin{problem}[発展]
+単位 $\eta:1_{\mathcal C}\Rightarrow GF$ と余単位
+$\varepsilon:FG\Rightarrow1_{\mathcal D}$ が
+\[
+G(\varepsilon_Y)\circ\eta_{G(Y)}=1_{G(Y)},\qquad
+\varepsilon_{F(X)}\circ F(\eta_X)=1_{F(X)}
+\]
+を満たすとする.
+\begin{enumerate}
+\item これらの三角恒等式が,前問で構成した単位と余単位について成立することを示せ.
+\item 逆に,三角恒等式を満たす単位と余単位から
+\[
+\Phi_{X,Y}(f)=G(f)\circ\eta_X,\qquad
+\Phi^{-1}_{X,Y}(g)=\varepsilon_Y\circ F(g)
+\]
+によって自然な全単射を構成できることを証明せよ.
+\item 以上により,随伴の自然な全単射による定義と,単位・余単位および三角恒等式による定義が同値であることを結論せよ.
+\end{enumerate}
+\end{problem}
+\begin{problem}[発展]
+集合 $S$ に対し,$k^{(S)}$ を $S$ を基底とする自由 $k$-ベクトル空間とし,
+$F:\Set\to\Vect$ を $S\mapsto k^{(S)}$ で定める.
+また,忘却関手 $U:\Vect\to\Set$ を考える.
+\begin{enumerate}
+\item 集合写像 $u:S\to U(V)$ から線形写像
+$\widetilde u:k^{(S)}\to V$ を一意に構成せよ.
+\item 線形写像 $T:k^{(S)}\to V$ から集合写像
+$u_T:S\to U(V)$ を構成し,二つの構成が互いに逆であることを示せ.
+\item 得られる全単射
+\[
+\Hom_{\Vect}(F(S),V)\cong\Hom_{\Set}(S,U(V))
+\]
+が $S$ と $V$ の双方について自然であることを示し,$F\dashv U$ を結論せよ.
+\end{enumerate}
+\end{problem}
+\begin{problem}[発展]
+積・余積・自由対象の普遍性を随伴の言葉で表せる例を二つ以上挙げ,関手と自然な全単射を明示せよ.少なくとも次のうち二つを扱うこと.
+\begin{enumerate}
+\item 二項積が存在する圏 $\mathcal C$ で,対角関手
+$\Delta:\mathcal C\to\mathcal C\times\mathcal C$ と積関手
+$\times:\mathcal C\times\mathcal C\to\mathcal C$ の間の随伴を示せ.
+\item 二項余積が存在する圏 $\mathcal C$ で,余積関手
+$\sqcup:\mathcal C\times\mathcal C\to\mathcal C$ と対角関手 $\Delta$ の間の随伴を示せ.
+\item 自由対象関手と忘却関手の間の随伴を,具体的な代数的構造の圏で示せ.
+\end{enumerate}
+それぞれの自然な全単射がどの普遍性を表しているか説明せよ.
+\end{problem}
+
+\part{具体的な圏における総合演習}
+\chapter{代数的構造における圏論的構成}
+\begin{problem}[標準]
+アーベル群の圏 $\Ab$ において,準同型 $f:A\to B$ の核が
+$f$ と零準同型 $0_{A,B}$ の等化子であり,余核が
+$f$ と $0_{A,B}$ の余等化子であることを示せ.
+それぞれの普遍性を,対象と準同型の型を明示して確かめよ.
+\end{problem}
+\begin{problem}[発展]
+$\Ring$ を単位元を保つ環準同型を射とする圏とする.
+環準同型 $f:R\to S$ の通常の環論的な核 $\ker(f)$ について,
+これが $\Ring$ における圏論的な核となるか検討せよ.
+その際,圏論的な核の定義に必要な零射の存在と,包含写像
+$\ker(f)\hookrightarrow R$ が単位元を保つかどうかに注意し,
+単位元を保つ準同型という約束がどのように影響するか説明せよ.
+\end{problem}
+\begin{problem}[発展]
+$R$ を単位元を持つ環とし,左 $R$-加群の圏 $R\text{-}\mathrm{Mod}$ を考える.
+直積,直和,核,余核をそれぞれ普遍性によって特徴づけよ.
+さらに,有限個の加群について直積と直和が同型になることを示し,
+無限族については直和から直積への標準的な単射を構成せよ.
+この写像が一般には全射でない例も挙げよ.
+\end{problem}
+\begin{problem}[発展]
+群 $G,H$ の自由積 $G*H$ と直積 $G\times H$ を考える.
+包含準同型 $G\to G\times H$, $H\to G\times H$ から,
+自由積の普遍性によって準同型
+$\varphi:G*H\to G\times H$ を構成せよ.
+この構成が $G,H$ に関して自然であることを説明し,
+$\varphi$ が全射であることを示せ.
+さらに $G=H=\mathbb Z/2\mathbb Z$ の場合を用いて,
+$\varphi$ が一般には同型でないことを示せ.
+\end{problem}
+\begin{problem}[発展]
+$R$ を可換環とし,$I\subseteq R$ をイデアルとする.
+商加群 $R/I$ が,包含写像 $I\hookrightarrow R$ の余核として
+$R$-加群の圏で表されることを示せ.
+また,商環 $R/I$ の構成と比較し,加群の圏における余核の普遍性が
+環の圏における商構成とどの点で異なるか説明せよ.
+\end{problem}
+
+\chapter{位相空間における圏論的構成}
+\begin{problem}[標準]
+位相空間 $X,Y$ の積集合 $X\times Y$ に積位相を入れ,射影
+$p_X:X\times Y\to X$ および $p_Y:X\times Y\to Y$ を考える.
+任意の位相空間 $T$ と連続写像 $f:T\to X$, $g:T\to Y$ に対し,
+ただ一つの連続写像 $h:T\to X\times Y$ で
+$p_X\circ h=f$, $p_Y\circ h=g$ を満たすものが存在することを示せ.
+特に,積位相がこの普遍性を満たすために必要であることを説明せよ.
+\end{problem}
+\begin{problem}[標準]
+位相空間の族 $(X_i)_{i\in I}$ の非交和集合
+$\coprod_{i\in I}X_i$ に余積位相を入れる.
+包含写像 $\iota_i:X_i\to\coprod_{i\in I}X_i$ を用いて,
+任意の位相空間 $Y$ と連続写像 $f_i:X_i\to Y$ の族に対し,
+ただ一つの連続写像 $f:\coprod_{i\in I}X_i\to Y$ で
+$f\circ\iota_i=f_i$ を満たすものが存在することを示せ.
+\end{problem}
+\begin{problem}[発展]
+連続写像 $f:X\to Y$ が $\Top$ におけるモノ射であることと,
+$f$ が単射であることが同値であることを示せ.
+さらに,単射な連続写像 $f$ をその像 $f(X)$ への写像とみなし,
+部分空間位相を入れた $f(X)$ への連続な全単射
+$\bar f:X\to f(X)$ に分解せよ.
+このとき,$f$ が部分空間包含と同型を通じて対応する,すなわち
+$\bar f$ が同相写像となるための条件を述べよ.
+\end{problem}
+\begin{problem}[発展]
+同値関係 $\sim$ を備えた位相空間 $X$ に対し,集合としての商
+$X/{\sim}$ に商位相を入れ,商写像 $q:X\to X/{\sim}$ を考える.
+$q$ が同値関係を定める二つの射
+$r_1,r_2:R\rightrightarrows X$ の余等化子となることを示せ.
+ここで $R=\{(x,x')\in X\times X\mid x\sim x'\}$ には $X\times X$ の部分空間位相を入れ,
+$r_1,r_2$ は各成分への射影とする.
+さらに,商写像 $q$ が全射なエピ射であることを示せ.
+\end{problem}
+\begin{problem}[発展]
+連続写像 $f:X\to Z$, $g:Y\to Z$ に対し,集合
+\[
+P=\{(x,y)\in X\times Y\mid f(x)=g(y)\}
+\]
+に $X\times Y$ の部分空間位相を入れ,射影 $p_X:P\to X$,
+$p_Y:P\to Y$ を定める.
+$(P,p_X,p_Y)$ が $\Top$ における引き戻しであることを証明せよ.
+さらに,$g$ がモノ射であると仮定し,引き戻しの普遍性から $p_X$ もモノ射であることを示せ.
+\end{problem}
+\chapter{総合演習}
+\begin{problem}[総合・発展]
+有限圏 $J$ と図式 $D:J\to\mathcal C$ を考える.
+圏 $\mathcal C$ が有限積と等化子を持つとき,$D$ の極限を構成せよ.
+具体的には,対象の族 $(D(j))_{j\in\operatorname{Ob}(J)}$ の積と,
+射の族 $(D(\alpha))_{\alpha\in\operatorname{Mor}(J)}$ によって定まる
+二つの射の等化子として極限を表せ.
+構成した対象から $D$ への錐が得られること,および任意の錐から
+ただ一つの極限への射が得られることを証明せよ.
+空積・空図式の場合も含め,必要となる終対象の存在に注意せよ.
+\end{problem}
+\begin{problem}[総合・発展]
+積の普遍性を用いて対角射 $\Delta_A:A\to A\times A$ を定義せよ.
+$\Set,\Grp,\Top$ において $\Delta_A$ の具体的な形を記述し,
+それぞれの圏でモノ射であることを示せ.
+さらに,一般の圏で二項積が存在するときにも対角射がモノ射となることを
+積の普遍性から証明せよ.
+\end{problem}
+\begin{problem}[総合・発展]
+自然変換 $\eta:F\Rightarrow G$ の各成分 $\eta_X:F(X)\to G(X)$ が
+同型射であるとする.
+各 $X$ に対して逆射 $\eta_X^{-1}$ を定め,自然性の条件から
+$(\eta_X^{-1})_X$ が自然変換 $G\Rightarrow F$ を定めることを証明せよ.
+さらに,これが $\eta$ の逆自然変換であることを示せ.
+\end{problem}
+\begin{problem}[総合・発展]
+米田の補題を用いて,対象 $A$ に対する反変表現可能関手
+$h_A=\Hom_{\mathcal C}(-,A)$ の自然同型全体と
+$\operatorname{Aut}_{\mathcal C}(A)$ の間に全単射を構成せよ.
+この対応が合成を保つことを確かめ,群として
+\[
+\operatorname{Aut}_{[\mathcal C^{\op},\Set]}(h_A)
+\cong \operatorname{Aut}_{\mathcal C}(A)
+\]
+が成り立つことを示せ.
+\end{problem}
+\begin{problem}[総合・発展]
+随伴 $F:\mathcal C\rightleftarrows\mathcal D:G$ が存在するとする.
+$J$ を小圏,$D:J\to\mathcal C$ を図式とし,$D$ の余極限
+$(L,\lambda_j)$ が存在すると仮定する.
+$F\circ D$ の余極限が $F(L)$ によって与えられることを証明せよ.
+双対的に,$\mathcal D$ の図式 $E:J\to\mathcal D$ の極限が存在するとき,
+$G$ がその極限を保存することを示せ.
+証明では随伴の自然な全単射を用いて,普遍性を表す自然な全単射を明示せよ.
+\end{problem}
+\begin{problem}[総合・発展]
+次の三つの主張を証明し,それらの関係を説明せよ.
+\begin{enumerate}
+\item 対象 $A,B$ の積が存在すれば,その積対象は一意同型を除いて定まる.
+\item 積対象 $A\times B$ に対し,反変関手
+$X\mapsto\Hom_{\mathcal C}(X,A)\times\Hom_{\mathcal C}(X,B)$
+は $\Hom_{\mathcal C}(X,A\times B)$ と自然同型であり,したがって
+$A\times B$ によって表現される.
+\item 二項積が存在する圏では,対角関手
+$\Delta:\mathcal C\to\mathcal C\times\mathcal C$ に対して
+$\Delta\dashv\times$ が成り立つ.
+\end{enumerate}
+それぞれの主張で用いる普遍性または自然な全単射を明示せよ.
+\end{problem}
+\backmatter
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+本書の内容を学ぶ際に参考となる文献を挙げる. 基本概念の導入から極限・余極限, 表現可能関手, 米田の補題, 随伴までを扱う標準的な教科書を中心に選んだ. 位相空間における具体例については, 位相空間論の標準的な教科書も併せて参照されたい.
+
+\begin{thebibliography}{99}
+\bibitem{MacLane}
+S. Mac Lane,
+\textit{Categories for the Working Mathematician},
+2nd ed., Graduate Texts in Mathematics, vol. 5,
+Springer, 1998.
+\href{https://doi.org/10.1007/978-1-4612-9839-7}{https://doi.org/10.1007/978-1-4612-9839-7}.
+
+\bibitem{Awodey}
+S. Awodey,
+\textit{Category Theory},
+2nd ed., Oxford Logic Guides, vol. 52,
+Oxford University Press, 2010.
+
+\bibitem{Leinster}
+T. Leinster,
+\textit{Basic Category Theory},
+Cambridge Studies in Advanced Mathematics, vol. 143,
+Cambridge University Press, 2014.
+
+\bibitem{Riehl}
+E. Riehl,
+\textit{Category Theory in Context},
+Dover Publications, 2016.
+
+\bibitem{Borceux}
+F. Borceux,
+\textit{Handbook of Categorical Algebra 1: Basic Category Theory},
+Encyclopedia of Mathematics and its Applications, vol. 50,
+Cambridge University Press, 1994.
+
+\bibitem{AHS}
+J. Ad{\'a}mek, H. Herrlich, and G. E. Strecker,
+\textit{Abstract and Concrete Categories: The Joy of Cats},
+online edition, 2004.
+\href{https://www.tac.mta.ca/tac/reprints/articles/17/tr17abs.html}{https://www.tac.mta.ca/tac/reprints/articles/17/tr17abs.html}.
+
+\bibitem{Munkres}
+J. R. Munkres,
+\textit{Topology},
+2nd ed., Prentice Hall, 2000.
+\end{thebibliography}
+
+\chapter*{学習の進め方}
+各問題では,まず対象と射の型を確認し,次に使用する普遍性または消去性を明示すること.図式を描く際には辺に射の名前を付け,可換性を射の等式に翻訳してから証明を進めるとよい.双対性を使う問題では,対象・射・合成・量化の向きがどのように変わるかを確認すること.
+\end{document}
